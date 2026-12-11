@@ -2506,8 +2506,8 @@ return {
  * Usado só pelo arquivo gerado por tools/build-demo.mjs.
  */
 (() => {
-  const DB_KEY = 'confeitaria-demo-db-v8';
-  const SID_KEY = 'confeitaria-demo-sid-v8';
+  const DB_KEY = 'confeitaria-demo-db-v9';
+  const SID_KEY = 'confeitaria-demo-sid-v9';
   const PAGES = window.__DEMO_PAGES;
   const worker = window.__DEMO_WORKER;
   const view = new URLSearchParams(location.search).get('v') === 'painel' ? 'painel' : 'vitrine';
@@ -2699,7 +2699,7 @@ return {
       items: items([...base, ['Biscoito maisena', 400], ['Leite condensado', 790], ['Creme de leite', 400], ['Leite', 500], ['Amido de milho', 40], ['Ovos', 3], ['Chocolate meio amargo', 150]]),
     });
     const banoffee = await recipe({
-      name: 'Banoffee', image_url: FOTO('1615560725129-a1fa6edc3b93'), category: SOBREMESAS, sale_price: 150,
+      name: 'Banoffee', image_url: 'https://images.pexels.com/photos/14805313/pexels-photo-14805313.jpeg?auto=compress&cs=tinysrgb&w=900', category: SOBREMESAS, sale_price: 150,
       description: '2 litros · Base crocante, doce de leite, banana e chantilly com canela.',
       items: items([...base, ['Biscoito maisena', 300], ['Manteiga', 120], ['Doce de leite', 790], ['Banana', 600], ['Chantilly', 500], ['Canela em pó', 5]]),
     });
