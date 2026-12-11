@@ -1701,7 +1701,7 @@ async function getIngredient(env, id) {
 
 function parseRecipe(b) {
   const image_url = str(b.image_url, 500, false, 'Link da foto');
-  if (image_url && !/^https:\/\//i.test(image_url) && !/^\/api\/img\/\d+$/.test(image_url)) bad('Foto inválida. Escolha a foto de novo.');
+  if (image_url && !/^https:\/\//i.test(image_url) && !/^\/api\/img\/\d+$/.test(image_url) && !/^\/fotos\/[\w-]+\.(jpe?g|png|webp)$/.test(image_url)) bad('Foto inválida. Escolha a foto de novo.');
   return {
     name: str(b.name, 100, true, 'Nome'),
     category: str(b.category, 50, false, 'Categoria'),
@@ -2506,8 +2506,8 @@ return {
  * Usado só pelo arquivo gerado por tools/build-demo.mjs.
  */
 (() => {
-  const DB_KEY = 'confeitaria-demo-db-v9';
-  const SID_KEY = 'confeitaria-demo-sid-v9';
+  const DB_KEY = 'confeitaria-demo-db-v10';
+  const SID_KEY = 'confeitaria-demo-sid-v10';
   const PAGES = window.__DEMO_PAGES;
   const worker = window.__DEMO_WORKER;
   const view = new URLSearchParams(location.search).get('v') === 'painel' ? 'painel' : 'vitrine';
@@ -2689,42 +2689,42 @@ return {
 
     // Cardápio do Instagram (@atelie.da.villa). Ingredientes e quantidades são estimativas para o cálculo de custo.
     const SOBREMESAS = 'Sobremesas de 2 litros';
-    // fotos de banco de imagens gratuito (Unsplash), só para ilustrar até a confeitaria subir as fotos dela
-    const FOTO = (id) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=900&q=75`;
+    // fotos reais da confeitaria, servidas pelo site no ar
+    const FOTO = (nome) => `https://atelie-da-villa.gusta-objetiva.workers.dev/fotos/${nome}.jpg`;
     const base = [['Travessa descartável 2 L', 1]];
     const recipe = async (r) => (await call('POST', '/recipes', { yield_units: 1, packaging_cost: 0, is_public: true, ...r })).id;
     const pave = await recipe({
-      name: 'Pavê', image_url: FOTO('1792354912044-2db32d86cbe2'), category: SOBREMESAS, sale_price: 120,
+      name: 'Pavê', image_url: FOTO('pave'), category: SOBREMESAS, sale_price: 120,
       description: '2 litros · Camadas de biscoito e creme, com raspas de chocolate.',
       items: items([...base, ['Biscoito maisena', 400], ['Leite condensado', 790], ['Creme de leite', 400], ['Leite', 500], ['Amido de milho', 40], ['Ovos', 3], ['Chocolate meio amargo', 150]]),
     });
     const banoffee = await recipe({
-      name: 'Banoffee', image_url: 'https://images.pexels.com/photos/14805313/pexels-photo-14805313.jpeg?auto=compress&cs=tinysrgb&w=900', category: SOBREMESAS, sale_price: 150,
+      name: 'Banoffee', image_url: FOTO('banoffee'), category: SOBREMESAS, sale_price: 150,
       description: '2 litros · Base crocante, doce de leite, banana e chantilly com canela.',
       items: items([...base, ['Biscoito maisena', 300], ['Manteiga', 120], ['Doce de leite', 790], ['Banana', 600], ['Chantilly', 500], ['Canela em pó', 5]]),
     });
     const limao = await recipe({
-      name: 'Torta de Limão', image_url: FOTO('1583350229022-55a5fb986ead'), category: SOBREMESAS, sale_price: 150,
+      name: 'Torta de Limão', image_url: FOTO('torta-de-limao'), category: SOBREMESAS, sale_price: 150,
       description: '2 litros · Creme de limão azedinho com chantilly e raspas de limão.',
       items: items([...base, ['Biscoito maisena', 300], ['Manteiga', 120], ['Leite condensado', 790], ['Limão', 300], ['Creme de leite', 400], ['Chantilly', 400]]),
     });
     const maracuja = await recipe({
-      name: 'Torta de Maracujá', image_url: FOTO('1606673993554-a5f993a16e0d'), category: SOBREMESAS, sale_price: 150,
+      name: 'Torta de Maracujá', image_url: FOTO('torta-de-maracuja'), category: SOBREMESAS, sale_price: 150,
       description: '2 litros · Mousse de maracujá com calda da fruta.',
       items: items([...base, ['Biscoito maisena', 300], ['Manteiga', 120], ['Leite condensado', 790], ['Maracujá', 600], ['Creme de leite', 400], ['Chantilly', 400]]),
     });
     const uva = await recipe({
-      name: 'Surpresa de Uva', image_url: FOTO('1775883377309-d34ee7eb0ef0'), category: SOBREMESAS, sale_price: 150,
+      name: 'Surpresa de Uva', image_url: FOTO('surpresa-de-uva'), category: SOBREMESAS, sale_price: 150,
       description: '2 litros · Uma sobremesa leve, cremosa e irresistível, com uvas verdes.',
       items: items([...base, ['Leite condensado', 790], ['Leite', 500], ['Amido de milho', 40], ['Creme de leite', 400], ['Uva verde sem semente', 500], ['Chantilly', 400]]),
     });
     const abacaxi = await recipe({
-      name: 'Delícia de Abacaxi', image_url: FOTO('1635005017470-e3a0c4cfe86d'), category: SOBREMESAS, sale_price: 150,
+      name: 'Delícia de Abacaxi', image_url: FOTO('delicia-de-abacaxi'), category: SOBREMESAS, sale_price: 150,
       description: '2 litros · Creme branco com abacaxi caramelizado e chantilly.',
       items: items([...base, ['Abacaxi', 800], ['Açúcar refinado', 150], ['Leite condensado', 790], ['Leite', 500], ['Amido de milho', 40], ['Creme de leite', 400], ['Chantilly', 400]]),
     });
     const pudim = await recipe({
-      name: 'Pudim', image_url: FOTO('1702728109878-c61a98d80491'), category: 'Pudim de 1 litro', sale_price: 85, packaging_cost: 4,
+      name: 'Pudim', image_url: FOTO('pudim'), category: 'Pudim de 1 litro', sale_price: 85, packaging_cost: 4,
       description: '1 litro · Pudim de leite condensado lisinho, com calda de caramelo.',
       items: items([['Leite condensado', 395], ['Leite', 395], ['Ovos', 3], ['Açúcar refinado', 200]]),
     });
